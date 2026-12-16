@@ -648,11 +648,13 @@ function loop(t) {
 
   if (G.city) {
     render(ctx, canvas.width, canvas.height);
-    G.mmTimer = (G.mmTimer || 0) + dt;
-    if (G.mmTimer > 0.25) {
-      G.mmTimer = 0;
-      UI.minimapDraw();
-      UI.hud();
+    if (G.started && G.player) {
+      G.mmTimer = (G.mmTimer || 0) + dt;
+      if (G.mmTimer > 0.25) {
+        G.mmTimer = 0;
+        UI.minimapDraw();
+        UI.hud();
+      }
     }
   }
   requestAnimationFrame(loop);

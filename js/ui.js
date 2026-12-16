@@ -98,6 +98,7 @@ const UI = {
   },
 
   minimapDraw() {
+    if (!G.player) return;
     const city = G.city;
     const ctx = this.mapCtx;
     const S = 168;

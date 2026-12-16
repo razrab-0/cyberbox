@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON CITY — киберпанк-песочница</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topleft">
+    <div class="bar"><div id="hpfill" class="fill hp"></div><span id="hptext" class="bartext">100</span></div>
+    <div class="bar small"><div id="armorfill" class="fill armor"></div></div>
+    <div id="statline">
+      <span id="cred">₡0</span>
+      <span id="clock">08:00</span>
+      <span id="sidetag">—</span>
+      <span id="wanted"></span>
+    </div>
+  </div>
+  <div id="topright">
+    <canvas id="minimap" width="168" height="168"></canvas>
+    <div id="maplabel">ГОРОД</div>
+  </div>
+  <div id="weapbar"></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="log"></div>
+</div>
+
+<div id="dlg" class="hidden">
+  <div id="dlg-name"></div>
+  <div id="dlg-text"></div>
+  <div id="dlg-opts"></div>
+</div>
+
+<div id="inv" class="panel hidden">
+  <div class="panel-title">ИНВЕНТАРЬ <span class="x" data-close="inv">✕</span></div>
+  <div id="inv-body"></div>
+</div>
+
+<div id="shop" class="panel hidden">
+  <div class="panel-title"><span id="shop-title">МАГАЗИН</span> <span class="x" data-close="shop">✕</span></div>
+  <div id="shop-body"></div>
+</div>
+
+<div id="implants" class="panel hidden">
+  <div class="panel-title">РИППЕР-ДОК <span class="x" data-close="implants">✕</span></div>
+  <div id="implants-body"></div>
+</div>
+
+<div id="actionmenu" class="panel hidden">
+  <div class="panel-title">ДЕЙСТВИЯ <span class="x" data-close="actionmenu">✕</span></div>
+  <div id="actionmenu-body"></div>
+</div>
+
+<div id="intro">
+  <div id="intro-box">
+    <h1>NEON&nbsp;CITY</h1>
+    <p class="tag">процедурный киберпанк-город // выживи, разбогатей, выбери сторону</p>
+    <p id="intro-story"></p>
+    <div id="intro-choices"></div>
+    <p class="hint">H — помощь · колесо мыши — зум · ЛКМ — атака · E — действие · I — инвентарь · Tab — меню действий · F5/F9 — сохранение/загрузка</p>
+  </div>
+</div>
+
+<div id="help" class="panel hidden">
+  <div class="panel-title">ПОМОЩЬ <span class="x" data-close="help">✕</span></div>
+  <div id="help-body">
+    <p><b>WASD / стрелки</b> — движение</p>
+    <p><b>E</b> — действие: поговорить, войти в здание, лестницы, терминал, магазин, риппер-док</p>
+    <p><b>ЛКМ</b> — атака по точке курсора (ближний/дальний в зависимости от оружия)</p>
+    <p><b>1–6</b> — выбор оружия · <b>I</b> — инвентарь · <b>Tab</b> — меню действий</p>
+    <p><b>Колесо мыши</b> — масштаб камеры</p>
+    <p><b>F5 / F9</b> — сохранить / загрузить</p>
+    <p><b>H</b> — закрыть помощь</p>
+    <p class="dim">Корпоративный шпионаж: поговори с сотрудником мегакорпорации, предложи сделку или взятку — и он сольёт данные. Но осторожно: провал вызовет охрану.</p>
+  </div>
+</div>
+
+<script src="js/rng.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/citygen.js"></script>
+<script src="js/building.js"></script>
+<script src="js/items.js"></script>
+<script src="js/npcgen.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
